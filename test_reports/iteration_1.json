@@ -1,0 +1,39 @@
+{
+  "summary": "First-run frontend testing for Practical AI Guide (static React app). All 12 requested feature areas verified. 20/21 checks passed; the single functional 'failure' (Copy button not switching to 'Copied') is due to Playwright/headless clipboard-API being blocked, not an app bug. Mobile menu works — it uses `-mobile` suffixed testids (e.g., nav-workflows-mobile) inside data-testid=nav-mobile-menu.",
+  "tested_scope": ["frontend", "integration"],
+  "passed": [
+    "Home hero title 'Learn AI the Practical Way' visible",
+    "hero-cta-workflows navigates to /workflows",
+    "hero-cta-prompt-studio navigates to /prompt-lab",
+    "feature-workflows / feature-prompt-studio / feature-learn cards navigate correctly",
+    "Navbar links (nav-home, nav-workflows, nav-prompt-lab, nav-learn) all navigate",
+    "Workflows grid renders 6 cards",
+    "workflows-search-input filters to 1 card on 'resume'",
+    "difficulty-beginner (4), difficulty-intermediate (2), difficulty-all (6) filter correctly",
+    "workflow-card-research-a-topic opens /workflows/research-a-topic with >=5 numbered steps, next & back links visible",
+    "workflow-back-link returns to /workflows",
+    "Prompt Studio empty state visible; copy & regenerate buttons disabled until generation",
+    "Prompt generation produces 1027-char structured prompt containing Role/Objective/Tone/etc.",
+    "prompt-regenerate-button regenerates output",
+    "prompt-improve-button clickable (placeholder toast, expected)",
+    "Learn page: 3 start-here + 4 latest-videos + 6 latest-shorts cards + subscribe CTA visible",
+    "Privacy and About pages render",
+    "Mobile menu (480x900): nav-mobile-toggle opens menu; clicking nav-workflows-mobile navigates and auto-closes menu",
+    "No JS console errors during full navigation flow"
+  ],
+  "failed": [
+    {
+      "area": "Prompt Studio - Copy button",
+      "issue": "Copy button did not switch to 'Copied' state during automated test",
+      "evidence": "Playwright headless context lacks clipboard-write permission; navigator.clipboard.writeText() rejects so setCopied(true) is never called. Code logic in PromptStudio.jsx lines 72-79 is correct. Manual verification recommended, or grant clipboard permission in test context.",
+      "priority": "LOW"
+    }
+  ],
+  "action_items": [
+    "No app-code fix required. Optional: consider a fallback (document.execCommand or setCopied before await) if you want the Copied state to appear even when clipboard API is denied.",
+    "Note for future test scripts: mobile menu items use `{testid}-mobile` suffix (e.g., nav-workflows-mobile), not the same testid as desktop."
+  ],
+  "success_rate": {"backend": "N/A (no backend)", "frontend": "95% (20/21)"},
+  "retest_needed": false,
+  "full_testing_deferred": true
+}

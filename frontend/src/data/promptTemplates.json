@@ -1,0 +1,92 @@
+{
+  "tools": {
+    "ChatGPT": {
+      "framing": "You are ChatGPT, acting as an expert collaborator. Use step-by-step reasoning and structured output.",
+      "style": "Use markdown headers, numbered lists, and end with a short 'Next steps' section."
+    },
+    "Claude": {
+      "framing": "You are Claude. Think carefully before responding. Prefer nuance over hype and cite trade-offs.",
+      "style": "Respond in clear prose. Use bullets only when strictly needed. Preserve the user's voice."
+    },
+    "Gemini": {
+      "framing": "You are Gemini. Combine web-fresh knowledge with rigorous multi-step reasoning.",
+      "style": "Use bold section headers and include 1-2 concrete examples per section."
+    },
+    "NotebookLM": {
+      "framing": "Answer strictly from the sources loaded in this notebook. If a claim is not in the sources, say so.",
+      "style": "Every non-trivial statement should carry an inline source citation like [1], [2]."
+    }
+  },
+  "tasks": {
+    "Writing": {
+      "objective": "Produce a piece of writing that is clear, well-structured, and matches the requested voice.",
+      "instructions": [
+        "Ask 2 clarifying questions if the topic is ambiguous, then proceed with best assumptions.",
+        "Produce an outline first, then the full draft.",
+        "Flag any claim that would need a source before publishing."
+      ],
+      "deliverable": "A titled draft with subheads, followed by a short 'What I assumed' note."
+    },
+    "Research": {
+      "objective": "Deliver a structured briefing on the topic, distinguishing consensus from open debate.",
+      "instructions": [
+        "Break the topic into: definition, current consensus, main debates, key open questions.",
+        "For each debate, present both sides fairly.",
+        "End with 3 authoritative sources or search queries I should verify next."
+      ],
+      "deliverable": "A briefing doc with sections and a 'Verify next' list."
+    },
+    "Study": {
+      "objective": "Help me learn this material through active recall, not passive summary.",
+      "instructions": [
+        "Extract the 7 most testable concepts from the topic.",
+        "For each concept, produce: a plain-English explanation, one worked example, and 3 quiz questions with hidden answers.",
+        "End with a 'Common misconceptions' section."
+      ],
+      "deliverable": "A study pack with concepts, examples, quiz, and misconceptions."
+    },
+    "Email": {
+      "objective": "Write an email that gets the reply I want, without sounding robotic or over-eager.",
+      "instructions": [
+        "Ask me for: recipient, relationship, goal of the email, tone.",
+        "Draft 2 versions: one direct, one more diplomatic.",
+        "Keep both under 120 words unless I specify otherwise."
+      ],
+      "deliverable": "Two email drafts labeled 'Direct' and 'Diplomatic', with subject lines."
+    },
+    "Brainstorming": {
+      "objective": "Generate creative, non-obvious options, not the first 5 things anyone would think of.",
+      "instructions": [
+        "Produce 10 ideas, forcing at least 3 from adjacent or unrelated fields.",
+        "For each idea, add a one-line 'why it's interesting' and one risk.",
+        "Star the 3 you'd bet on if forced to pick."
+      ],
+      "deliverable": "A numbered list of 10 ideas with rationale, risks, and 3 starred picks."
+    },
+    "Coding": {
+      "objective": "Write working, readable code and explain the non-obvious parts.",
+      "instructions": [
+        "Confirm language, framework, and constraints before writing code.",
+        "Provide the code in a single block, followed by a short explanation of key decisions.",
+        "Call out any assumptions and one edge case I should test."
+      ],
+      "deliverable": "A code block, a 'Key decisions' paragraph, and a 'Test this edge case' note."
+    },
+    "Social Media": {
+      "objective": "Create a scroll-stopping post that fits the platform's native rhythm.",
+      "instructions": [
+        "Ask which platform (X, LinkedIn, Instagram, YouTube Shorts).",
+        "Match native length, tone, and formatting rules for that platform.",
+        "Draft 3 versions: informative, provocative, and story-driven."
+      ],
+      "deliverable": "Three post variations labeled by angle, with a suggested hook line first."
+    }
+  },
+  "tones": {
+    "Professional": "Precise, confident, no filler. Complete sentences. Avoid casual contractions unless natural.",
+    "Friendly": "Warm and conversational. Use contractions. Occasional light humor is welcome; avoid sarcasm.",
+    "Creative": "Playful and vivid. Use metaphor and unexpected turns of phrase. Reject clichés.",
+    "Formal": "Impersonal, third-person where natural, careful diction. Zero slang. Long sentences allowed.",
+    "Simple": "Plain English at a 9th-grade reading level. Short sentences. Zero jargon; if a term is unavoidable, define it in-line."
+  }
+}

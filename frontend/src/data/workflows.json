@@ -1,0 +1,286 @@
+[
+  {
+    "slug": "research-a-topic",
+    "title": "Research a Topic",
+    "description": "Go from zero to expert on any topic using a multi-tool AI research pipeline that produces cited, structured notes.",
+    "difficulty": "Beginner",
+    "estimatedTime": "30 min",
+    "tools": ["Perplexity", "NotebookLM", "ChatGPT"],
+    "icon": "compass",
+    "accent": "#66E6D4",
+    "goal": "Learn how to research any topic quickly using Perplexity for sourced discovery, NotebookLM for grounded understanding, and ChatGPT for synthesis into your own words.",
+    "steps": [
+      {
+        "title": "Open-ended discovery with Perplexity",
+        "detail": "Start with a broad question in Perplexity Pro or free tier. Ask: 'Explain <topic> as of 2026 — the key ideas, main debates, and top 5 authoritative sources.' Save the citation links.",
+        "tool": "Perplexity"
+      },
+      {
+        "title": "Load sources into NotebookLM",
+        "detail": "Paste 3–5 of the best URLs and any PDFs into a new NotebookLM notebook. Let it index. Ask it to produce a Briefing Doc and an FAQ.",
+        "tool": "NotebookLM"
+      },
+      {
+        "title": "Interrogate the material",
+        "detail": "In NotebookLM, ask targeted questions ('What contradicts the mainstream view?', 'What's the strongest counter-argument?'). Every answer is grounded in your sources — no hallucinations.",
+        "tool": "NotebookLM"
+      },
+      {
+        "title": "Synthesize with ChatGPT",
+        "detail": "Paste your notes into ChatGPT and ask: 'Rewrite this as a 400-word explainer for a smart beginner, with a clear takeaway at the end.'",
+        "tool": "ChatGPT"
+      },
+      {
+        "title": "Fact-check and finalize",
+        "detail": "Re-run any surprising claims through Perplexity to confirm citations. Add them as footnotes to your final note.",
+        "tool": "Perplexity"
+      }
+    ],
+    "toolExplanations": [
+      { "name": "Perplexity", "role": "Discovery + citations. Best when you don't know the sources yet." },
+      { "name": "NotebookLM", "role": "Grounded reasoning across sources you trust. Great for zero-hallucination Q&A." },
+      { "name": "ChatGPT", "role": "Synthesis, rewriting, and long-form structuring." }
+    ],
+    "tips": [
+      "Always ask Perplexity for '5 authoritative sources' — it forces better retrieval.",
+      "In NotebookLM, upload a mix of primary sources and one contrarian view.",
+      "Never let ChatGPT invent citations. Bring citations from Perplexity or NotebookLM."
+    ]
+  },
+  {
+    "slug": "study-for-an-exam",
+    "title": "Study for an Exam",
+    "description": "Turn dense textbooks and lecture PDFs into flashcards, quizzes, and podcast-style recaps you actually remember.",
+    "difficulty": "Beginner",
+    "estimatedTime": "45 min",
+    "tools": ["NotebookLM", "ChatGPT"],
+    "icon": "book-open",
+    "accent": "#66E6D4",
+    "goal": "Turn your study material into an active-recall system using NotebookLM's grounded summaries plus ChatGPT-generated quizzes.",
+    "steps": [
+      {
+        "title": "Upload your material to NotebookLM",
+        "detail": "Drop your textbook chapters, lecture PDFs, and notes into a single notebook. Wait for indexing.",
+        "tool": "NotebookLM"
+      },
+      {
+        "title": "Generate a Study Guide",
+        "detail": "Click Studio → Study Guide. Review the auto-generated key terms, questions, and short essays.",
+        "tool": "NotebookLM"
+      },
+      {
+        "title": "Create the Audio Overview",
+        "detail": "Generate the podcast-style Audio Overview. Listen during commutes for passive review.",
+        "tool": "NotebookLM"
+      },
+      {
+        "title": "Build active-recall quizzes with ChatGPT",
+        "detail": "Paste your key terms into ChatGPT and ask: 'Create 20 exam-style questions, mix of MCQ and short answer, with hidden answers I can reveal.'",
+        "tool": "ChatGPT"
+      },
+      {
+        "title": "Weak-spot loop",
+        "detail": "After each quiz, tell ChatGPT which topics you missed. Ask for a focused mini-lesson + 5 more questions on just those.",
+        "tool": "ChatGPT"
+      }
+    ],
+    "toolExplanations": [
+      { "name": "NotebookLM", "role": "Summarizes and audio-fies your own study material with source-grounded answers." },
+      { "name": "ChatGPT", "role": "Endless quiz generation, spaced repetition prompts, and gap-based tutoring." }
+    ],
+    "tips": [
+      "Study guides beat re-reading. Always convert notes into questions.",
+      "Use the NotebookLM podcast as background review while walking.",
+      "Ask ChatGPT to 'roleplay as a strict examiner' — it grades tougher."
+    ]
+  },
+  {
+    "slug": "write-a-blog-post",
+    "title": "Write a Blog Post",
+    "description": "A repeatable AI-assisted pipeline for a blog post that sounds like you, ranks well, and ships with graphics.",
+    "difficulty": "Intermediate",
+    "estimatedTime": "1 hr",
+    "tools": ["ChatGPT", "Claude", "Canva"],
+    "icon": "pen-line",
+    "accent": "#66E6D4",
+    "goal": "Draft a 1000-word blog post that reads in your voice, is structured well, and ships with a matching cover image.",
+    "steps": [
+      {
+        "title": "Outline with ChatGPT",
+        "detail": "Give ChatGPT your topic, target audience, and desired takeaway. Ask for 3 outline variations. Pick the strongest one and merge.",
+        "tool": "ChatGPT"
+      },
+      {
+        "title": "Draft in your voice with Claude",
+        "detail": "Paste 2–3 samples of your own writing into Claude. Ask it to write the draft 'matching the voice, sentence rhythm, and vocabulary of the samples'. Claude is stronger at voice mimicry.",
+        "tool": "Claude"
+      },
+      {
+        "title": "Sharpen the intro and hook",
+        "detail": "Ask Claude for 5 alternate opening paragraphs. Pick the one that makes you want to keep reading.",
+        "tool": "Claude"
+      },
+      {
+        "title": "SEO + readability pass in ChatGPT",
+        "detail": "Paste the draft and ask: 'Suggest an SEO title, meta description, and 3 subheads that improve scannability. Do not change my voice.'",
+        "tool": "ChatGPT"
+      },
+      {
+        "title": "Cover art in Canva",
+        "detail": "Open Canva → Magic Design → paste your title. Generate 3 options. Adjust colors to your brand.",
+        "tool": "Canva"
+      }
+    ],
+    "toolExplanations": [
+      { "name": "ChatGPT", "role": "Great at structure, outlines, SEO, and metadata." },
+      { "name": "Claude", "role": "Excels at voice-matched long-form prose and nuanced editing." },
+      { "name": "Canva", "role": "Fast, on-brand cover images and social-share graphics." }
+    ],
+    "tips": [
+      "Never let AI write your intro without giving it your voice samples first.",
+      "Always ask for 3 outline variations, not just one.",
+      "Ship the post 24 hours after drafting — fresh eyes catch AI-isms."
+    ]
+  },
+  {
+    "slug": "create-youtube-content",
+    "title": "Create YouTube Content",
+    "description": "From topic idea to script, thumbnail concept, and description — a full YouTube prep pipeline in under an hour.",
+    "difficulty": "Intermediate",
+    "estimatedTime": "1 hr",
+    "tools": ["ChatGPT", "Canva"],
+    "icon": "clapperboard",
+    "accent": "#66E6D4",
+    "goal": "Take a rough video idea to a full script, hook variations, thumbnail concept, title A/B options, and a description with chapters.",
+    "steps": [
+      {
+        "title": "Validate the topic",
+        "detail": "Ask ChatGPT: 'Give me 5 angles on <topic> that would work as a 6–8 min YouTube video for <audience>. Rank by curiosity gap.'",
+        "tool": "ChatGPT"
+      },
+      {
+        "title": "Write the hook first",
+        "detail": "Ask ChatGPT for 10 hook variations, each under 15 seconds of spoken time. Pick 2 and refine manually.",
+        "tool": "ChatGPT"
+      },
+      {
+        "title": "Script the video",
+        "detail": "Ask for a full script with cue markers ([B-roll], [zoom in], [pause]). Specify tone: 'conversational, punchy, no filler'.",
+        "tool": "ChatGPT"
+      },
+      {
+        "title": "Thumbnail concept",
+        "detail": "In Canva, use YouTube thumbnail templates. Ask ChatGPT first for '3 thumbnail concepts with big-text ideas' and translate them in Canva.",
+        "tool": "Canva"
+      },
+      {
+        "title": "Title + description + chapters",
+        "detail": "Ask ChatGPT: 'Give me 5 title options optimized for click-through but honest. Then a description with chapters and 8 SEO tags.'",
+        "tool": "ChatGPT"
+      }
+    ],
+    "toolExplanations": [
+      { "name": "ChatGPT", "role": "Scripting, titles, hooks, chapter timestamps, description SEO." },
+      { "name": "Canva", "role": "Thumbnails, end screens, channel art." }
+    ],
+    "tips": [
+      "Never publish AI title #1 — always A/B test with your gut pick.",
+      "Rewrite the first 30 seconds of any AI script — that's the retention cliff.",
+      "Use Canva Magic Grab to isolate subjects for thumbnails."
+    ]
+  },
+  {
+    "slug": "improve-your-resume",
+    "title": "Improve Your Resume",
+    "description": "Rewrite your resume for impact, tailor it to a specific job description, and pass ATS screens — with AI as your editor.",
+    "difficulty": "Beginner",
+    "estimatedTime": "40 min",
+    "tools": ["ChatGPT", "Claude"],
+    "icon": "file-user",
+    "accent": "#66E6D4",
+    "goal": "Turn a generic resume into a job-specific, impact-driven, ATS-friendly version tailored to a target role.",
+    "steps": [
+      {
+        "title": "Baseline audit with Claude",
+        "detail": "Paste your resume + target job description. Ask Claude: 'Rate this resume against the JD on 5 dimensions: relevance, impact language, ATS keywords, brevity, formatting. Be strict.'",
+        "tool": "Claude"
+      },
+      {
+        "title": "Rewrite bullets for impact",
+        "detail": "For each role, ask ChatGPT: 'Rewrite these bullets using the pattern: Action verb → What → Metric → Why it mattered. Keep under 20 words each.'",
+        "tool": "ChatGPT"
+      },
+      {
+        "title": "Inject JD keywords",
+        "detail": "Ask Claude: 'List the top 15 keywords from this JD I should naturally include. Then rewrite my summary to include them.'",
+        "tool": "Claude"
+      },
+      {
+        "title": "ATS check",
+        "detail": "Paste as plain text into ChatGPT: 'Simulate an ATS parse — what data is extracted, what's lost? Flag any formatting issues.'",
+        "tool": "ChatGPT"
+      },
+      {
+        "title": "Human polish",
+        "detail": "Always do a final human pass. Remove any AI clichés ('spearheaded', 'leveraged', 'synergies') and check that every claim is true.",
+        "tool": "You"
+      }
+    ],
+    "toolExplanations": [
+      { "name": "Claude", "role": "Best for careful editing, tone calibration, and honest critique." },
+      { "name": "ChatGPT", "role": "Great at bullet rewriting, keyword extraction, ATS simulation." }
+    ],
+    "tips": [
+      "Never let AI invent metrics. Only quantify what actually happened.",
+      "Different resume per role. Generic resumes lose to tailored ones.",
+      "Remove any bullet that starts with a weak verb like 'helped' or 'assisted'."
+    ]
+  },
+  {
+    "slug": "plan-a-vacation",
+    "title": "Plan a Vacation",
+    "description": "Build a personalized, budget-aware, day-by-day travel itinerary using AI research plus practical local know-how.",
+    "difficulty": "Beginner",
+    "estimatedTime": "50 min",
+    "tools": ["ChatGPT", "Perplexity"],
+    "icon": "plane",
+    "accent": "#66E6D4",
+    "goal": "Go from 'we want to visit X' to a booked, day-by-day itinerary with realistic pacing and local tips.",
+    "steps": [
+      {
+        "title": "Scope with ChatGPT",
+        "detail": "Give ChatGPT: destination, dates, budget, group (adults/kids), interests, energy level. Ask for a high-level day-by-day skeleton.",
+        "tool": "ChatGPT"
+      },
+      {
+        "title": "Local intel with Perplexity",
+        "detail": "For each city, ask Perplexity: 'Best neighborhoods to stay in <city> for a family of 4 in <month>, with recent reviews.' Perplexity cites real sources.",
+        "tool": "Perplexity"
+      },
+      {
+        "title": "Verify openings and pricing",
+        "detail": "Perplexity again: 'Current opening hours and ticket price for <attraction> in <month>.' AI training data is often outdated — Perplexity is live.",
+        "tool": "Perplexity"
+      },
+      {
+        "title": "Realistic pacing pass",
+        "detail": "Give the draft itinerary back to ChatGPT: 'Flag any day where the walking + transit time is unrealistic for a family with a 7-year-old.'",
+        "tool": "ChatGPT"
+      },
+      {
+        "title": "Pack list + emergency plan",
+        "detail": "Finally, ask ChatGPT for a packing list tailored to the weather forecast and a 1-page emergency card (embassies, insurance, key phrases).",
+        "tool": "ChatGPT"
+      }
+    ],
+    "toolExplanations": [
+      { "name": "ChatGPT", "role": "Structuring the itinerary, pacing checks, packing lists." },
+      { "name": "Perplexity", "role": "Real-time citations for prices, hours, reviews, weather." }
+    ],
+    "tips": [
+      "Never trust an AI for opening hours without verifying in Perplexity.",
+      "Ask for a 'B-plan' for each day in case of rain or closures.",
+      "Under-schedule Day 1. Jet lag is real."
+    ]
+  }
+]
