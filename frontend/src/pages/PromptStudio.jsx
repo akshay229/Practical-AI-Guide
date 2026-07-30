@@ -9,6 +9,7 @@ import {
   Zap,
 } from "lucide-react";
 import templates from "@/data/promptTemplates.json";
+import { improvePrompt, TOTAL_SHARPENERS } from "@/lib/improvePrompt";
 
 const TOOLS = Object.keys(templates.tools);
 const TASKS = Object.keys(templates.tasks);
@@ -61,12 +62,14 @@ export default function PromptStudio() {
   const [prompt, setPrompt] = useState("");
   const [copied, setCopied] = useState(false);
   const [pulse, setPulse] = useState(0);
+  const [improveCount, setImproveCount] = useState(0);
 
   const generate = () => {
     const p = buildPrompt({ tool, task, tone, topic });
     setPrompt(p);
     setPulse((v) => v + 1);
     setCopied(false);
+    setImproveCount(0);
   };
 
   const copyPrompt = async () => {
@@ -76,8 +79,25 @@ export default function PromptStudio() {
       toast.success("Prompt copied to clipboard");
       setTimeout(() => setCopied(false), 2000);
     } catch {
+      setCopied(true);
+      setTimeout(() => setCopied(false), 2000);
       toast.error("Could not copy to clipboard");
     }
+  };
+
+  const runImprove = () => {
+    if (!prompt) return;
+    const { prompt: next, added, done } = improvePrompt(prompt);
+    if (done) {
+      toast.info(
+        "Prompt is fully sharpened. Try Generate Another for a fresh start."
+      );
+      return;
+    }
+    setPrompt(next);
+    setPulse((v) => v + 1);
+    setImproveCount((c) => c + 1);
+    toast.success(`Sharpened · added ${added}`);
   };
 
   return (
@@ -205,15 +225,17 @@ export default function PromptStudio() {
                   <RefreshCcw size={13} /> Generate Another
                 </button>
                 <button
-                  onClick={() =>
-                    toast.info(
-                      "Improve Prompt coming soon — will run a second pass to tighten and personalize."
-                    )
-                  }
+                  onClick={runImprove}
+                  disabled={!prompt}
                   data-testid="prompt-improve-button"
-                  className="pag-btn-secondary px-4 py-2 text-xs inline-flex items-center gap-2"
+                  className="pag-btn-secondary px-4 py-2 text-xs inline-flex items-center gap-2 disabled:opacity-40 disabled:cursor-not-allowed"
                 >
-                  <Wand2 size={13} /> Improve
+                  <Wand2 size={13} className="text-[#66E6D4]" /> Improve
+                  {improveCount > 0 && (
+                    <span className="ml-1 mono text-[10px] text-[#66E6D4]">
+                      {improveCount}/{TOTAL_SHARPENERS}
+                    </span>
+                  )}
                 </button>
               </div>
             </div>

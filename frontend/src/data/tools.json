@@ -1,0 +1,46 @@
+{
+  "categories": [
+    {
+      "id": "chat",
+      "name": "Chat & Reasoning",
+      "description": "General-purpose AI assistants for writing, thinking, and answering questions."
+    },
+    {
+      "id": "research",
+      "name": "Research & Sources",
+      "description": "AI tools that cite real sources — for facts, prices, and current events."
+    },
+    {
+      "id": "study",
+      "name": "Study & Notes",
+      "description": "Turn documents and lectures into structured, grounded knowledge."
+    },
+    {
+      "id": "creative",
+      "name": "Design & Visuals",
+      "description": "Fast, on-brand graphics and imagery without a designer."
+    },
+    {
+      "id": "voice",
+      "name": "Voice & Audio",
+      "description": "Transcription, voice cloning, and podcast-style overviews."
+    },
+    {
+      "id": "code",
+      "name": "Coding Assistants",
+      "description": "AI pair programmers for autocomplete, review, and refactor."
+    }
+  ],
+  "tools": [
+    { "name": "ChatGPT", "category": "chat", "pricing": "Free + Paid", "vendor": "OpenAI", "url": "https://chatgpt.com", "why": "Strongest all-rounder for writing, brainstorming, and structured tasks. The default starting point for beginners." },
+    { "name": "Claude", "category": "chat", "pricing": "Free + Paid", "vendor": "Anthropic", "url": "https://claude.ai", "why": "Best voice-matching and long-form editor. Handles nuance and honest critique better than most." },
+    { "name": "Gemini", "category": "chat", "pricing": "Free + Paid", "vendor": "Google", "url": "https://gemini.google.com", "why": "Deep Google integrations (Docs, Gmail, Drive) and web-fresh answers. Great inside the Google ecosystem." },
+    { "name": "Perplexity", "category": "research", "pricing": "Free + Paid", "vendor": "Perplexity AI", "url": "https://perplexity.ai", "why": "Answers with live citations. Use it whenever you need current, verifiable facts — prices, hours, reviews." },
+    { "name": "NotebookLM", "category": "study", "pricing": "Free", "vendor": "Google", "url": "https://notebooklm.google.com", "why": "Zero-hallucination Q&A over your own PDFs and notes. The best studying-and-briefing tool that exists right now." },
+    { "name": "Canva", "category": "creative", "pricing": "Free + Paid", "vendor": "Canva", "url": "https://canva.com", "why": "Magic Design turns a prompt into on-brand graphics fast. Perfect for thumbnails, decks, and social posts." },
+    { "name": "OpenAI Whisper", "category": "voice", "pricing": "Free (open source) / API", "vendor": "OpenAI", "url": "https://openai.com/research/whisper", "why": "The best open-source transcription. Great for turning lectures or meetings into text you can study." },
+    { "name": "ElevenLabs", "category": "voice", "pricing": "Free + Paid", "vendor": "ElevenLabs", "url": "https://elevenlabs.io", "why": "The gold standard for AI voiceover. Natural-sounding narration for YouTube, courses, and audiobooks." },
+    { "name": "GitHub Copilot", "category": "code", "pricing": "Paid", "vendor": "GitHub / OpenAI", "url": "https://github.com/features/copilot", "why": "AI autocomplete inside your editor. Once you use it for a week you never write boilerplate again." },
+    { "name": "Cursor", "category": "code", "pricing": "Free + Paid", "vendor": "Anysphere", "url": "https://cursor.sh", "why": "An AI-native code editor. Multi-file refactors and chat-with-your-repo out of the box." }
+  ]
+}

@@ -1,18 +1,27 @@
 import { NavLink, Link, useLocation } from "react-router-dom";
-import { useState, useEffect } from "react";
-import { Menu, X, Sparkles } from "lucide-react";
+import { useState, useEffect, useRef } from "react";
+import { Menu, X, Sparkles, ChevronDown } from "lucide-react";
 
-const links = [
-  { to: "/", label: "Home", testid: "nav-home" },
+const primary = [
+  { to: "/", label: "Home", testid: "nav-home", end: true },
   { to: "/workflows", label: "AI Workflows", testid: "nav-workflows" },
+  { to: "/solution-finder", label: "Solution Finder", testid: "nav-solution-finder" },
   { to: "/prompt-lab", label: "Prompt Lab", testid: "nav-prompt-lab" },
   { to: "/learn", label: "Learn", testid: "nav-learn" },
+];
+
+const more = [
+  { to: "/learning-hub", label: "Learning Hub", testid: "nav-learning-hub", description: "Curated paths for beginners" },
+  { to: "/resources", label: "Resources", testid: "nav-resources", description: "The AI toolkit, curated" },
+  { to: "/about", label: "About", testid: "nav-about", description: "The story and the mission" },
 ];
 
 export default function Navbar() {
   const [open, setOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
+  const [moreOpen, setMoreOpen] = useState(false);
   const { pathname } = useLocation();
+  const moreRef = useRef(null);
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 8);
@@ -23,7 +32,20 @@ export default function Navbar() {
 
   useEffect(() => {
     setOpen(false);
+    setMoreOpen(false);
   }, [pathname]);
+
+  useEffect(() => {
+    const onClick = (e) => {
+      if (moreRef.current && !moreRef.current.contains(e.target)) {
+        setMoreOpen(false);
+      }
+    };
+    document.addEventListener("mousedown", onClick);
+    return () => document.removeEventListener("mousedown", onClick);
+  }, []);
+
+  const moreActive = more.some((m) => pathname === m.to);
 
   return (
     <header
@@ -54,15 +76,15 @@ export default function Navbar() {
           </div>
         </Link>
 
-        <nav className="hidden md:flex items-center gap-1">
-          {links.map((l) => (
+        <nav className="hidden lg:flex items-center gap-0.5">
+          {primary.map((l) => (
             <NavLink
               key={l.to}
               to={l.to}
-              end={l.to === "/"}
+              end={l.end}
               data-testid={l.testid}
               className={({ isActive }) =>
-                `px-4 py-2 rounded-full text-sm font-medium transition-colors ${
+                `px-3.5 py-2 rounded-full text-sm font-medium transition-colors ${
                   isActive
                     ? "text-[#66E6D4] bg-[#66E6D4]/10"
                     : "text-zinc-300 hover:text-white hover:bg-white/[0.04]"
@@ -72,9 +94,50 @@ export default function Navbar() {
               {l.label}
             </NavLink>
           ))}
+          <div className="relative" ref={moreRef}>
+            <button
+              onClick={() => setMoreOpen((v) => !v)}
+              data-testid="nav-more-toggle"
+              className={`px-3.5 py-2 rounded-full text-sm font-medium transition-colors inline-flex items-center gap-1 ${
+                moreActive || moreOpen
+                  ? "text-[#66E6D4] bg-[#66E6D4]/10"
+                  : "text-zinc-300 hover:text-white hover:bg-white/[0.04]"
+              }`}
+              aria-expanded={moreOpen}
+            >
+              More
+              <ChevronDown
+                size={13}
+                className={`transition-transform ${moreOpen ? "rotate-180" : ""}`}
+              />
+            </button>
+            {moreOpen && (
+              <div
+                className="absolute right-0 top-full mt-2 w-72 pag-card p-2 shadow-2xl z-50"
+                data-testid="nav-more-dropdown"
+              >
+                {more.map((m) => (
+                  <Link
+                    key={m.to}
+                    to={m.to}
+                    data-testid={m.testid}
+                    onClick={() => setMoreOpen(false)}
+                    className="block px-4 py-3 rounded-lg hover:bg-white/[0.04] transition-colors group"
+                  >
+                    <div className="text-sm font-medium text-white group-hover:text-[#66E6D4]">
+                      {m.label}
+                    </div>
+                    <div className="text-xs text-zinc-500 mt-0.5">
+                      {m.description}
+                    </div>
+                  </Link>
+                ))}
+              </div>
+            )}
+          </div>
         </nav>
 
-        <div className="hidden md:flex items-center gap-3">
+        <div className="hidden lg:flex items-center gap-3">
           <Link
             to="/prompt-lab"
             data-testid="nav-cta-prompt-lab"
@@ -86,7 +149,7 @@ export default function Navbar() {
         </div>
 
         <button
-          className="md:hidden text-white p-2"
+          className="lg:hidden text-white p-2"
           onClick={() => setOpen((v) => !v)}
           data-testid="nav-mobile-toggle"
           aria-label="Menu"
@@ -97,15 +160,15 @@ export default function Navbar() {
 
       {open && (
         <div
-          className="md:hidden border-t border-white/[0.06] bg-[#0b0b0b]/95 backdrop-blur-xl"
+          className="lg:hidden border-t border-white/[0.06] bg-[#0b0b0b]/95 backdrop-blur-xl"
           data-testid="nav-mobile-menu"
         >
           <div className="px-6 py-4 flex flex-col gap-1">
-            {links.map((l) => (
+            {primary.map((l) => (
               <NavLink
                 key={l.to}
                 to={l.to}
-                end={l.to === "/"}
+                end={l.end}
                 data-testid={`${l.testid}-mobile`}
                 className={({ isActive }) =>
                   `px-4 py-3 rounded-lg text-sm font-medium ${
@@ -118,10 +181,31 @@ export default function Navbar() {
                 {l.label}
               </NavLink>
             ))}
+            <div className="mt-2 pt-2 border-t border-white/[0.06]">
+              <div className="px-4 py-2 text-[10px] uppercase tracking-[0.22em] text-zinc-500 font-semibold">
+                More
+              </div>
+              {more.map((m) => (
+                <NavLink
+                  key={m.to}
+                  to={m.to}
+                  data-testid={`${m.testid}-mobile`}
+                  className={({ isActive }) =>
+                    `block px-4 py-3 rounded-lg text-sm font-medium ${
+                      isActive
+                        ? "text-[#66E6D4] bg-[#66E6D4]/10"
+                        : "text-zinc-300 hover:bg-white/[0.04]"
+                    }`
+                  }
+                >
+                  {m.label}
+                </NavLink>
+              ))}
+            </div>
             <Link
               to="/prompt-lab"
               data-testid="nav-cta-prompt-lab-mobile"
-              className="pag-btn-primary mt-2 px-5 py-3 text-sm inline-flex items-center justify-center gap-2"
+              className="pag-btn-primary mt-4 px-5 py-3 text-sm inline-flex items-center justify-center gap-2"
             >
               <Sparkles size={14} />
               Open Prompt Studio

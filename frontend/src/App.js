@@ -9,6 +9,9 @@ import PromptStudio from "@/pages/PromptStudio";
 import Learn from "@/pages/Learn";
 import About from "@/pages/About";
 import Privacy from "@/pages/Privacy";
+import SolutionFinder from "@/pages/SolutionFinder";
+import Resources from "@/pages/Resources";
+import LearningHub from "@/pages/LearningHub";
 
 function App() {
   return (
@@ -20,6 +23,9 @@ function App() {
             <Route path="/workflows" element={<Workflows />} />
             <Route path="/workflows/:slug" element={<WorkflowDetail />} />
             <Route path="/prompt-lab" element={<PromptStudio />} />
+            <Route path="/solution-finder" element={<SolutionFinder />} />
+            <Route path="/learning-hub" element={<LearningHub />} />
+            <Route path="/resources" element={<Resources />} />
             <Route path="/learn" element={<Learn />} />
             <Route path="/about" element={<About />} />
             <Route path="/privacy" element={<Privacy />} />

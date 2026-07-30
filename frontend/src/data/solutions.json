@@ -1,0 +1,138 @@
+{
+  "goals": [
+    {
+      "id": "write",
+      "label": "Write faster",
+      "description": "Emails, blog posts, essays, resumes, and marketing copy."
+    },
+    {
+      "id": "research",
+      "label": "Research a topic",
+      "description": "Get up to speed on any subject with cited sources."
+    },
+    {
+      "id": "study",
+      "label": "Study for an exam",
+      "description": "Turn dense material into flashcards, quizzes, and audio recaps."
+    },
+    {
+      "id": "content",
+      "label": "Create content",
+      "description": "YouTube videos, social posts, thumbnails, and cover art."
+    },
+    {
+      "id": "job",
+      "label": "Find a job",
+      "description": "Rewrite resumes, tailor to job descriptions, and prep for interviews."
+    },
+    {
+      "id": "travel",
+      "label": "Plan a trip",
+      "description": "Personalized itineraries with real-time prices and reviews."
+    },
+    {
+      "id": "code",
+      "label": "Write code",
+      "description": "Learn to code faster, debug, or ship personal projects."
+    }
+  ],
+  "levels": [
+    {
+      "id": "new",
+      "label": "I’m new to AI"
+    },
+    {
+      "id": "some",
+      "label": "I’ve used ChatGPT a few times"
+    },
+    {
+      "id": "power",
+      "label": "I use multiple AI tools weekly"
+    }
+  ],
+  "budgets": [
+    {
+      "id": "free",
+      "label": "Free tier only"
+    },
+    {
+      "id": "flexible",
+      "label": "Free & paid — I’ll pay if worth it"
+    }
+  ],
+  "solutions": {
+    "write": {
+      "primary": [
+        "ChatGPT",
+        "Claude"
+      ],
+      "supporting": [
+        "Canva"
+      ],
+      "workflow": "write-a-blog-post",
+      "recommendation": "For daily writing, start with ChatGPT. When voice and nuance matter (long-form, personal essays, careful edits), switch to Claude. Use Canva only when you need matching visuals."
+    },
+    "research": {
+      "primary": [
+        "Perplexity",
+        "NotebookLM"
+      ],
+      "supporting": [
+        "ChatGPT"
+      ],
+      "workflow": "research-a-topic",
+      "recommendation": "Start every research task in Perplexity for citations. Load the best 3–5 sources into NotebookLM for grounded Q&A. Use ChatGPT only at the end to synthesize."
+    },
+    "study": {
+      "primary": [
+        "NotebookLM"
+      ],
+      "supporting": [
+        "ChatGPT"
+      ],
+      "workflow": "study-for-an-exam",
+      "recommendation": "NotebookLM is unbeatable here — grounded, cited answers over your own material. Pair with ChatGPT for endless quizzes and gap-based tutoring."
+    },
+    "content": {
+      "primary": [
+        "ChatGPT",
+        "Canva"
+      ],
+      "supporting": [
+        "Claude"
+      ],
+      "workflow": "create-youtube-content",
+      "recommendation": "ChatGPT for scripts, titles, and chapter timestamps. Canva for thumbnails and end screens. Bring in Claude when you need a script rewrite in your natural voice."
+    },
+    "job": {
+      "primary": [
+        "Claude",
+        "ChatGPT"
+      ],
+      "supporting": [],
+      "workflow": "improve-your-resume",
+      "recommendation": "Claude for honest critique and voice-preserving edits. ChatGPT for bullet rewriting, keyword injection, and ATS simulation. Never let AI invent metrics."
+    },
+    "travel": {
+      "primary": [
+        "ChatGPT",
+        "Perplexity"
+      ],
+      "supporting": [],
+      "workflow": "plan-a-vacation",
+      "recommendation": "ChatGPT structures the itinerary. Perplexity verifies opening hours, prices, and weather with live citations. Never trust AI-only travel info for bookings — always confirm."
+    },
+    "code": {
+      "primary": [
+        "Cursor",
+        "GitHub Copilot"
+      ],
+      "supporting": [
+        "ChatGPT",
+        "Claude"
+      ],
+      "workflow": null,
+      "recommendation": "Live inside Cursor or Copilot for autocomplete and refactors. Use ChatGPT or Claude as your explainer when you're stuck on concepts."
+    }
+  }
+}

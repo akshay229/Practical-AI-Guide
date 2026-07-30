@@ -1,42 +1,14 @@
+import youtube from "@/data/youtube.json";
 import { Youtube, PlayCircle, Rocket, ArrowUpRight } from "lucide-react";
 
-const CHANNEL_URL = "https://youtube.com/@practicalaiguide";
-
-const startHere = [
-  {
-    title: "Welcome to Practical AI Guide",
-    duration: "3:12",
-    id: "welcome",
-  },
-  {
-    title: "The 4 AI tools every beginner should know",
-    duration: "8:47",
-    id: "four-tools",
-  },
-  {
-    title: "How to prompt like a pro (no jargon)",
-    duration: "6:20",
-    id: "prompt-basics",
-  },
-];
-
-const latestVideos = [
-  { title: "Research any topic in 30 minutes with AI", duration: "9:14", id: "research" },
-  { title: "Turn any PDF into a study guide (NotebookLM tutorial)", duration: "7:32", id: "notebook-study" },
-  { title: "Write your resume with Claude — full walkthrough", duration: "11:08", id: "resume" },
-  { title: "Plan a family trip using AI (real example)", duration: "12:41", id: "vacation" },
-];
-
-const latestShorts = [
-  { title: "1 prompt to fix your emails", id: "s1" },
-  { title: "The Perplexity trick nobody uses", id: "s2" },
-  { title: "ChatGPT voice mode > Google", id: "s3" },
-  { title: "Claude vs ChatGPT in 30 sec", id: "s4" },
-  { title: "Free AI = better than paid?", id: "s5" },
-  { title: "Prompt fails that broke us", id: "s6" },
-];
+const CHANNEL_URL = youtube.channel.url;
+const SUBSCRIBE_URL = youtube.channel.subscribeUrl;
 
 export default function Learn() {
+  const featured =
+    [...youtube.startHere, ...youtube.latest].find((v) => v.videoId) ||
+    youtube.startHere[0];
+
   return (
     <div
       className="max-w-7xl mx-auto px-6 lg:px-10 py-16"
@@ -46,7 +18,7 @@ export default function Learn() {
       <div className="grid grid-cols-1 lg:grid-cols-3 gap-10 items-end mb-16">
         <div className="lg:col-span-2">
           <div className="text-[11px] uppercase tracking-[0.22em] text-[#66E6D4] font-semibold mb-4">
-            Practical AI Guide on YouTube
+            Practical AI Guide · {youtube.channel.handle}
           </div>
           <h1
             className="text-4xl sm:text-5xl lg:text-6xl font-bold tracking-tight leading-[1.05] text-white"
@@ -61,7 +33,7 @@ export default function Learn() {
           </p>
         </div>
         <a
-          href={CHANNEL_URL}
+          href={SUBSCRIBE_URL}
           target="_blank"
           rel="noreferrer"
           data-testid="learn-subscribe-cta"
@@ -72,14 +44,29 @@ export default function Learn() {
         </a>
       </div>
 
+      {/* FEATURED EMBED */}
+      {featured?.videoId ? (
+        <FeaturedEmbed video={featured} />
+      ) : (
+        <FeaturedPlaceholder />
+      )}
+
       {/* START HERE */}
-      <Section title="Start here" subtitle="If you're new, watch these first.">
+      <Section
+        title="Start here"
+        subtitle="If you're new, watch these first."
+      >
         <div
           className="grid grid-cols-1 md:grid-cols-3 gap-6"
           data-testid="learn-start-here"
         >
-          {startHere.map((v, i) => (
-            <VideoCard key={v.id} video={v} testid={`start-here-${v.id}`} index={i} />
+          {youtube.startHere.map((v, i) => (
+            <VideoCard
+              key={v.id}
+              video={v}
+              testid={`start-here-${v.id}`}
+              index={i}
+            />
           ))}
         </div>
       </Section>
@@ -93,7 +80,7 @@ export default function Learn() {
           className="grid grid-cols-1 md:grid-cols-2 gap-6"
           data-testid="learn-latest-videos"
         >
-          {latestVideos.map((v, i) => (
+          {youtube.latest.map((v, i) => (
             <VideoCard
               key={v.id}
               video={v}
@@ -111,7 +98,7 @@ export default function Learn() {
           className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-4"
           data-testid="learn-latest-shorts"
         >
-          {latestShorts.map((s, i) => (
+          {youtube.shorts.map((s, i) => (
             <ShortCard key={s.id} short={s} index={i} />
           ))}
         </div>
@@ -149,6 +136,71 @@ export default function Learn() {
   );
 }
 
+function FeaturedEmbed({ video }) {
+  return (
+    <div
+      className="mb-20 pag-card overflow-hidden"
+      data-testid="learn-featured-embed"
+    >
+      <div className="aspect-video bg-black">
+        <iframe
+          src={`https://www.youtube.com/embed/${video.videoId}?rel=0&modestbranding=1`}
+          title={video.title}
+          className="w-full h-full"
+          frameBorder="0"
+          allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+          allowFullScreen
+        />
+      </div>
+      <div className="p-6">
+        <div className="text-[11px] uppercase tracking-[0.22em] text-[#66E6D4] font-semibold mb-2">
+          Featured
+        </div>
+        <div className="text-xl font-semibold text-white tracking-tight">
+          {video.title}
+        </div>
+      </div>
+    </div>
+  );
+}
+
+function FeaturedPlaceholder() {
+  return (
+    <div
+      className="mb-20 pag-card p-10 flex items-center justify-between gap-6 flex-wrap"
+      data-testid="learn-featured-placeholder"
+    >
+      <div className="flex items-center gap-5">
+        <div className="h-16 w-16 rounded-2xl bg-[#66E6D4]/10 border border-[#66E6D4]/25 flex items-center justify-center">
+          <Youtube size={26} className="text-[#66E6D4]" />
+        </div>
+        <div>
+          <div className="text-[11px] uppercase tracking-[0.22em] text-[#66E6D4] font-semibold mb-2">
+            Featured video
+          </div>
+          <div className="text-xl font-semibold text-white tracking-tight">
+            The Practical AI Guide feed is live on{" "}
+            {youtube.channel.handle}
+          </div>
+          <div className="text-sm text-zinc-400 mt-1 max-w-xl">
+            Video embeds will appear here as soon as we drop the first ones.
+            In the meantime, head straight to the channel.
+          </div>
+        </div>
+      </div>
+      <a
+        href={CHANNEL_URL}
+        target="_blank"
+        rel="noreferrer"
+        data-testid="learn-featured-open"
+        className="pag-btn-primary px-6 py-3 text-sm inline-flex items-center gap-2"
+      >
+        <Youtube size={16} /> Open on YouTube
+      </a>
+    </div>
+  );
+}
+
 function Section({ title, subtitle, children }) {
   return (
     <section className="mb-20">
@@ -168,9 +220,13 @@ function Section({ title, subtitle, children }) {
 }
 
 function VideoCard({ video, wide = false, testid, index }) {
+  const href = video.videoId
+    ? `https://www.youtube.com/watch?v=${video.videoId}`
+    : CHANNEL_URL;
+
   return (
     <a
-      href={CHANNEL_URL}
+      href={href}
       target="_blank"
       rel="noreferrer"
       className="pag-card group overflow-hidden pag-fade-up"
@@ -180,7 +236,16 @@ function VideoCard({ video, wide = false, testid, index }) {
       <div
         className={`relative ${wide ? "aspect-[16/9]" : "aspect-video"} bg-gradient-to-br from-[#171717] to-[#0d0d0d] flex items-center justify-center overflow-hidden`}
       >
-        <div className="absolute inset-0 pag-grid-bg opacity-40" aria-hidden />
+        {video.videoId ? (
+          <img
+            src={`https://i.ytimg.com/vi/${video.videoId}/hqdefault.jpg`}
+            alt={video.title}
+            className="absolute inset-0 w-full h-full object-cover opacity-90 group-hover:opacity-100 transition-opacity"
+            loading="lazy"
+          />
+        ) : (
+          <div className="absolute inset-0 pag-grid-bg opacity-40" aria-hidden />
+        )}
         <div className="absolute inset-0 flex items-center justify-center">
           <div className="h-14 w-14 rounded-full bg-[#66E6D4] text-[#071a17] flex items-center justify-center shadow-[0_0_40px_-8px_rgba(102,230,212,0.55)] group-hover:scale-110 transition-transform">
             <PlayCircle size={26} strokeWidth={1.8} />
@@ -203,9 +268,12 @@ function VideoCard({ video, wide = false, testid, index }) {
 }
 
 function ShortCard({ short, index }) {
+  const href = short.videoId
+    ? `https://www.youtube.com/shorts/${short.videoId}`
+    : CHANNEL_URL;
   return (
     <a
-      href={CHANNEL_URL}
+      href={href}
       target="_blank"
       rel="noreferrer"
       className="pag-card group overflow-hidden pag-fade-up"
@@ -213,11 +281,20 @@ function ShortCard({ short, index }) {
       style={{ animationDelay: `${index * 40}ms` }}
     >
       <div className="relative aspect-[9/16] bg-gradient-to-br from-[#1a1a1a] via-[#111] to-[#0a0a0a] flex items-end justify-start overflow-hidden">
-        <div className="absolute inset-0 pag-grid-bg opacity-30" aria-hidden />
-        <div className="absolute top-3 left-3 h-8 w-8 rounded-full bg-[#66E6D4]/15 border border-[#66E6D4]/30 flex items-center justify-center">
+        {short.videoId ? (
+          <img
+            src={`https://i.ytimg.com/vi/${short.videoId}/hqdefault.jpg`}
+            alt={short.title}
+            className="absolute inset-0 w-full h-full object-cover opacity-85 group-hover:opacity-100 transition-opacity"
+            loading="lazy"
+          />
+        ) : (
+          <div className="absolute inset-0 pag-grid-bg opacity-30" aria-hidden />
+        )}
+        <div className="absolute top-3 left-3 h-8 w-8 rounded-full bg-[#66E6D4]/15 border border-[#66E6D4]/30 flex items-center justify-center backdrop-blur">
           <PlayCircle size={14} className="text-[#66E6D4]" />
         </div>
-        <div className="relative p-4 text-sm text-white leading-snug font-medium">
+        <div className="relative p-4 text-sm text-white leading-snug font-medium bg-gradient-to-t from-black/80 via-black/40 to-transparent w-full">
           {short.title}
         </div>
       </div>

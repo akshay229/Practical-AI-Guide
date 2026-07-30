@@ -1,5 +1,6 @@
 import { Link } from "react-router-dom";
 import { Youtube, Sparkles } from "lucide-react";
+import youtube from "@/data/youtube.json";
 
 export default function Footer() {
   return (
@@ -40,6 +41,15 @@ export default function Footer() {
             </li>
             <li>
               <Link
+                to="/solution-finder"
+                data-testid="footer-link-solution-finder"
+                className="text-sm text-zinc-300 hover:text-[#66E6D4] transition-colors"
+              >
+                Solution Finder
+              </Link>
+            </li>
+            <li>
+              <Link
                 to="/prompt-lab"
                 data-testid="footer-link-prompt-lab"
                 className="text-sm text-zinc-300 hover:text-[#66E6D4] transition-colors"
@@ -66,6 +76,24 @@ export default function Footer() {
           <ul className="space-y-2.5">
             <li>
               <Link
+                to="/learning-hub"
+                data-testid="footer-link-learning-hub"
+                className="text-sm text-zinc-300 hover:text-[#66E6D4] transition-colors"
+              >
+                Learning Hub
+              </Link>
+            </li>
+            <li>
+              <Link
+                to="/resources"
+                data-testid="footer-link-resources"
+                className="text-sm text-zinc-300 hover:text-[#66E6D4] transition-colors"
+              >
+                Resources
+              </Link>
+            </li>
+            <li>
+              <Link
                 to="/about"
                 data-testid="footer-link-about"
                 className="text-sm text-zinc-300 hover:text-[#66E6D4] transition-colors"
@@ -75,7 +103,7 @@ export default function Footer() {
             </li>
             <li>
               <a
-                href="https://youtube.com/@practicalaiguide"
+                href={youtube.channel.url}
                 target="_blank"
                 rel="noreferrer"
                 data-testid="footer-link-youtube"

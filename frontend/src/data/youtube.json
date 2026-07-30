@@ -1,0 +1,26 @@
+{
+  "channel": {
+    "handle": "@PracticalAIGuide",
+    "url": "https://www.youtube.com/@PracticalAIGuide",
+    "subscribeUrl": "https://www.youtube.com/@PracticalAIGuide?sub_confirmation=1"
+  },
+  "startHere": [
+    { "title": "Welcome to Practical AI Guide", "duration": "3:12", "id": "welcome", "videoId": "" },
+    { "title": "The 4 AI tools every beginner should know", "duration": "8:47", "id": "four-tools", "videoId": "" },
+    { "title": "How to prompt like a pro (no jargon)", "duration": "6:20", "id": "prompt-basics", "videoId": "" }
+  ],
+  "latest": [
+    { "title": "Research any topic in 30 minutes with AI", "duration": "9:14", "id": "research", "videoId": "" },
+    { "title": "Turn any PDF into a study guide (NotebookLM tutorial)", "duration": "7:32", "id": "notebook-study", "videoId": "" },
+    { "title": "Write your resume with Claude — full walkthrough", "duration": "11:08", "id": "resume", "videoId": "" },
+    { "title": "Plan a family trip using AI (real example)", "duration": "12:41", "id": "vacation", "videoId": "" }
+  ],
+  "shorts": [
+    { "title": "1 prompt to fix your emails", "id": "s1", "videoId": "" },
+    { "title": "The Perplexity trick nobody uses", "id": "s2", "videoId": "" },
+    { "title": "ChatGPT voice mode > Google", "id": "s3", "videoId": "" },
+    { "title": "Claude vs ChatGPT in 30 sec", "id": "s4", "videoId": "" },
+    { "title": "Free AI = better than paid?", "id": "s5", "videoId": "" },
+    { "title": "Prompt fails that broke us", "id": "s6", "videoId": "" }
+  ]
+}
