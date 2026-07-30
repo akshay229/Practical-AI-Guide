@@ -1,0 +1,349 @@
+{
+  "examples": [
+    "Summarize a PDF",
+    "Write a professional email",
+    "Analyze Excel",
+    "Prepare for an interview",
+    "Study for an exam",
+    "Create a presentation",
+    "Create YouTube content"
+  ],
+  "tasks": [
+    {
+      "id": "summarize-pdfs",
+      "slug": "summarize-pdfs",
+      "title": "Summarize a PDF",
+      "shortDescription": "Turn a long PDF into a clear, source-grounded summary in minutes.",
+      "keywords": ["pdf", "summarize", "summary", "document", "docs", "read", "long", "article"],
+      "category": "Study & Research",
+      "bestTool": {
+        "name": "NotebookLM",
+        "vendor": "Google",
+        "url": "https://notebooklm.google.com",
+        "why": "NotebookLM answers only from documents you upload — no hallucinations, cited answers, and it can generate briefing docs, FAQs, and even audio overviews from your PDF.",
+        "difficulty": "Easy",
+        "pricing": "Free"
+      },
+      "workflow": [
+        { "title": "Create a new NotebookLM notebook", "detail": "Go to notebooklm.google.com and click 'New notebook'. Give it a descriptive name so you can find it later." },
+        { "title": "Upload your PDF as a source", "detail": "Drag the PDF into the source panel or click 'Add source'. Wait for indexing to finish (usually under a minute for most PDFs)." },
+        { "title": "Ask for a summary", "detail": "In the chat, ask: 'Summarize this document. Focus on the key claims, main evidence, and the author's conclusion.' Every sentence in the answer will cite the source page." },
+        { "title": "Generate a Briefing Doc", "detail": "Open the Studio panel → Briefing Doc. NotebookLM will produce a structured overview you can copy into your own notes." },
+        { "title": "Optional: create an audio overview", "detail": "Click Audio Overview in the Studio panel to get a podcast-style recap. Great for review while commuting." },
+        { "title": "Export your notes", "detail": "Copy the summary and briefing into your note app (Notion, Obsidian, Apple Notes). Keep the original PDF filename in your notes for future reference." }
+      ],
+      "starterPrompt": "You are analyzing a PDF I have uploaded as a source.\n\n1. Produce a 200-word summary covering:\n   - The main claim or thesis\n   - The 3-5 strongest supporting points\n   - The author's conclusion and any calls to action\n\n2. Then list any assumptions the author makes that a critical reader should question.\n\n3. Cite every non-trivial claim with the source page number. Do not add any information that is not in the document.",
+      "tips": [
+        "Upload one PDF per notebook when possible — mixing unrelated documents dilutes the answers.",
+        "Ask follow-up questions like 'What does the author NOT address?' — grounded models handle this well.",
+        "Use the audio overview for review while walking or commuting.",
+        "If NotebookLM struggles with scanned PDFs, run them through an OCR tool first (Adobe or free alternatives).",
+        "Save your best prompts as saved queries so you can reuse them across notebooks."
+      ],
+      "commonMistakes": [
+        { "title": "Trusting a summary you never opened", "detail": "Always skim the original at least once. AI summaries are excellent but miss tone, sarcasm, and visual context (charts, tables)." },
+        { "title": "Mixing unrelated sources", "detail": "Adding a 400-page textbook and an unrelated blog to the same notebook produces vague, watered-down answers." },
+        { "title": "Asking one giant question", "detail": "Chain 3–4 focused questions instead of one 'tell me everything' prompt. Better focus = sharper answers." }
+      ],
+      "related": {
+        "tutorial": { "title": "PDF → Study Guide in 10 minutes", "placeholder": true },
+        "video": { "title": "NotebookLM full walkthrough on YouTube", "placeholder": true },
+        "workflow": "research-a-topic"
+      }
+    },
+    {
+      "id": "write-emails",
+      "slug": "write-emails",
+      "title": "Write a professional email",
+      "shortDescription": "Draft a clear, on-tone email that actually gets a reply — in under 90 seconds.",
+      "keywords": ["email", "write", "professional", "reply", "message", "gmail", "outlook", "inbox"],
+      "category": "Writing",
+      "bestTool": {
+        "name": "ChatGPT",
+        "vendor": "OpenAI",
+        "url": "https://chatgpt.com",
+        "why": "ChatGPT is the fastest, most reliable email drafter. It handles tone-matching, brevity, and awkward-conversation framing better than most alternatives — and the free tier is enough.",
+        "difficulty": "Easy",
+        "pricing": "Free"
+      },
+      "workflow": [
+        { "title": "Open ChatGPT and start a fresh chat", "detail": "A fresh chat avoids context bleed from unrelated conversations." },
+        { "title": "Give it context in one line", "detail": "Tell it: who the recipient is, what your relationship is (colleague, boss, stranger), the goal of the email, and the tone (professional, warm, direct)." },
+        { "title": "Ask for two variations", "detail": "Request one 'direct' and one 'diplomatic' version. Compare and merge the best of both." },
+        { "title": "Ask for a subject line", "detail": "A great subject is 4–7 words, specific, and hints at the action needed." },
+        { "title": "Personal polish", "detail": "Add one specific human touch: reference a past conversation, a shared context, or a genuine compliment. This is the difference between AI-sounding and human-sounding." }
+      ],
+      "starterPrompt": "I need to send an email. Details:\n- Recipient: [name and role]\n- Relationship: [colleague / boss / potential client / stranger]\n- Goal: [what I want them to do or know]\n- Tone: [professional / warm / firm / apologetic]\n- Length: under 120 words\n\nWrite two versions:\n1. Direct — gets to the point in 2 sentences\n2. Diplomatic — same message but softer\n\nEach version should include:\n- A 4-7 word subject line\n- A greeting matching the relationship\n- The body\n- A specific ask (not just 'let me know')\n- A sign-off matching the tone\n\nDo not use phrases like 'I hope this email finds you well' or 'Just circling back'.",
+      "tips": [
+        "Never send an AI-drafted email without adding one personal detail — it's the tell.",
+        "Read the email out loud before sending. If it sounds robotic, ask for a rewrite in your voice.",
+        "Keep the subject line under 7 words. Long subjects get ignored on mobile.",
+        "Ask ChatGPT to 'cut 30% of the words' if the draft feels bloated.",
+        "For difficult emails (bad news, apologies), always draft twice and let it sit 10 minutes before sending."
+      ],
+      "commonMistakes": [
+        { "title": "Sending the first draft", "detail": "First drafts are always 20% too long and 40% too generic. Always ask for a tighter, more specific rewrite." },
+        { "title": "Using AI clichés", "detail": "'I hope this email finds you well', 'Just circling back', 'Looping you in' — these signal AI. Ban them in your prompt." },
+        { "title": "Wrong tone calibration", "detail": "Emails to your boss and to a stranger cold-outreach are completely different games. Specify the relationship explicitly." }
+      ],
+      "related": {
+        "tutorial": { "title": "The 3-line email that always gets a reply", "placeholder": true },
+        "video": { "title": "Write emails 3x faster with AI", "placeholder": true },
+        "workflow": null
+      }
+    },
+    {
+      "id": "analyze-excel",
+      "slug": "analyze-excel",
+      "title": "Analyze Excel data",
+      "shortDescription": "Turn a spreadsheet into insights, charts, and clear recommendations — no formulas required.",
+      "keywords": ["excel", "csv", "spreadsheet", "data", "analyze", "analysis", "sheet", "google sheets", "numbers"],
+      "category": "Data & Analysis",
+      "bestTool": {
+        "name": "ChatGPT (with file upload)",
+        "vendor": "OpenAI",
+        "url": "https://chatgpt.com",
+        "why": "ChatGPT can read Excel/CSV files, run Python analysis on them under the hood (Advanced Data Analysis), and return charts, pivots, and plain-English insights. The paid tier is worth it here — the free tier's data features are limited.",
+        "difficulty": "Medium",
+        "pricing": "Paid (recommended)"
+      },
+      "workflow": [
+        { "title": "Clean your file before uploading", "detail": "Remove merged cells, notes above the header row, and stray formulas. The cleaner the data, the sharper the analysis." },
+        { "title": "Upload the file to ChatGPT", "detail": "Attach the .xlsx or .csv in a fresh chat. Confirm the model recognises the columns before asking questions." },
+        { "title": "Describe what the data is", "detail": "Tell ChatGPT what each column means and what a 'row' represents. This context prevents wrong assumptions." },
+        { "title": "Ask a focused analysis question", "detail": "Not 'analyze this'. Instead: 'What are the top 3 drivers of revenue in this dataset, and how do they trend over the last 6 months?'" },
+        { "title": "Request a chart", "detail": "Ask for a specific chart type (bar, line, scatter). Save the image and copy the underlying insight, not just the picture." },
+        { "title": "Verify with a spot-check", "detail": "Pick 2–3 numbers from ChatGPT's answer and verify them manually in the spreadsheet. If they match, the analysis is trustworthy." }
+      ],
+      "starterPrompt": "I've uploaded a spreadsheet. Before answering:\n\n1. Confirm the columns you detected and what type each contains (date, numeric, text).\n2. Ask me one clarifying question if the data structure is ambiguous.\n\nThen analyze:\n- What are the top 3 patterns or insights in this data?\n- Which numbers are surprising or contradict a common assumption?\n- What is one specific recommendation I could act on this week?\n\nRules:\n- Show your work: list the calculation used for every claim.\n- Include one chart that best illustrates the most important insight.\n- Do not invent values. If a number is missing or unclear, flag it.",
+      "tips": [
+        "Small files (< 5MB) work best. For huge datasets, sample 10-20% first.",
+        "Always describe what a row represents. AI assumes wrongly otherwise.",
+        "Ask for the exact formula or Python it used — you learn faster.",
+        "Rename cryptic columns (like 'F_2024_Q3') to human labels before uploading.",
+        "For sensitive data, redact PII before uploading. Nothing you upload should be private."
+      ],
+      "commonMistakes": [
+        { "title": "Uploading raw messy data", "detail": "Merged cells, sub-headers, and comments confuse the parser. 10 minutes cleaning saves 30 minutes debugging bad answers." },
+        { "title": "Trusting numbers without spot-checks", "detail": "AI data analysis is right 95% of the time — but the 5% will be dramatically wrong. Always verify at least 2 numbers manually." },
+        { "title": "Asking 'analyze this'", "detail": "You'll get generic surface-level observations. Ask specific questions about specific columns and time ranges." }
+      ],
+      "related": {
+        "tutorial": { "title": "From messy CSV to executive summary", "placeholder": true },
+        "video": { "title": "ChatGPT + Excel: full data workflow", "placeholder": true },
+        "workflow": null
+      }
+    },
+    {
+      "id": "prepare-interview",
+      "slug": "prepare-interview",
+      "title": "Prepare for an interview",
+      "shortDescription": "Mock interviews, sharpen your STAR stories, and prep company-specific questions with AI.",
+      "keywords": ["interview", "job", "prepare", "career", "hiring", "recruiter", "star", "behavioural"],
+      "category": "Career",
+      "bestTool": {
+        "name": "Claude",
+        "vendor": "Anthropic",
+        "url": "https://claude.ai",
+        "why": "Claude is the best AI to roleplay as an interviewer — it stays in character, asks tough follow-ups, and gives honest, non-flattering feedback on your answers. The free tier is enough for most prep sessions.",
+        "difficulty": "Easy",
+        "pricing": "Free"
+      },
+      "workflow": [
+        { "title": "Give Claude the context", "detail": "Paste the job description, the company name, and your resume. Tell Claude you want a mock interview." },
+        { "title": "Choose the interview type", "detail": "Behavioral, technical, case, or panel. Ask Claude to run one type at a time." },
+        { "title": "Ask for the interviewer persona", "detail": "For example: 'Play a senior engineering manager known for tough follow-up questions. Do not soften your critique.'" },
+        { "title": "Run 5-10 questions", "detail": "Answer out loud (record yourself if possible). After each, ask Claude for feedback on structure, specificity, and gaps." },
+        { "title": "Refine your STAR stories", "detail": "Ask Claude to help you convert vague achievements into Situation-Task-Action-Result stories under 90 seconds each." },
+        { "title": "Company-specific pass", "detail": "Ask: 'What are the 5 most likely questions this company will ask a candidate for this role in 2026, based on their engineering culture and recent news?'" }
+      ],
+      "starterPrompt": "You are playing a senior [role] interviewing me for the [position] at [company].\n\nContext I'm sharing:\n- Job description: [paste]\n- My background: [paste 3-4 bullet points]\n\nInterview rules:\n1. Ask ONE question at a time. Wait for my answer before moving on.\n2. After I answer, give me honest feedback: what was strong, what was vague, what a top-tier candidate would have added.\n3. Ask a tough follow-up if my answer had gaps.\n4. Alternate between behavioral and role-specific questions.\n5. Do not flatter me. If an answer was weak, say so directly.\n\nStart with your first question.",
+      "tips": [
+        "Answer out loud, not by typing. Speaking is what you'll actually do.",
+        "Time yourself: strong answers land in 60-90 seconds, not 3 minutes.",
+        "Save Claude's feedback in a notes doc — patterns emerge across sessions.",
+        "Prep 6 STAR stories that can flex to cover 20+ likely questions.",
+        "Do at least one mock at low energy (evening after work) — that's when the real interview stress hits."
+      ],
+      "commonMistakes": [
+        { "title": "Memorizing scripts", "detail": "Interviewers can smell a memorized answer instantly. Practice the beats, not the exact words." },
+        { "title": "Skipping the 'why' behind your answers", "detail": "Any candidate can say what they did. Great ones explain the trade-offs they weighed. Practice this explicitly." },
+        { "title": "Only prepping behavioral", "detail": "Most rejections come from vague answers to 'why this company / why this role'. Prep those with the same rigor as your STAR stories." }
+      ],
+      "related": {
+        "tutorial": { "title": "The 6 STAR stories that cover any interview", "placeholder": true },
+        "video": { "title": "Mock interview with Claude — full run", "placeholder": true },
+        "workflow": "improve-your-resume"
+      }
+    },
+    {
+      "id": "create-presentation",
+      "slug": "create-presentation",
+      "title": "Create a presentation",
+      "shortDescription": "From a rough idea to a full deck with speaker notes and matching visuals.",
+      "keywords": ["presentation", "slides", "deck", "powerpoint", "keynote", "google slides", "pitch"],
+      "category": "Communication",
+      "bestTool": {
+        "name": "ChatGPT + Canva",
+        "vendor": "OpenAI + Canva",
+        "url": "https://canva.com",
+        "why": "ChatGPT builds the outline, narrative arc, and speaker notes. Canva's Magic Design converts that outline into an on-brand deck in seconds. Together they replace 4 hours of manual work with about 30 minutes.",
+        "difficulty": "Medium",
+        "pricing": "Free + Paid"
+      },
+      "workflow": [
+        { "title": "Define the audience and takeaway", "detail": "Before slide 1, know: who's watching, what you want them to remember, and what action you want them to take." },
+        { "title": "Draft the outline with ChatGPT", "detail": "Ask for a 10-slide outline with a clear narrative arc: hook → context → problem → insight → recommendation → next steps." },
+        { "title": "Write speaker notes per slide", "detail": "Ask ChatGPT for 60-90 seconds of talking points per slide. This is your delivery script." },
+        { "title": "Generate the deck in Canva", "detail": "Open Canva → Magic Design → paste your outline. Choose a template. Refine colors to your brand." },
+        { "title": "Add one strong visual per slide", "detail": "Use Canva's Magic Media or upload a specific chart per slide. Avoid generic stock photos." },
+        { "title": "Rehearse with a timer", "detail": "Run through the deck twice with a stopwatch. Cut any slide that takes over 2 minutes to explain." }
+      ],
+      "starterPrompt": "I'm presenting on [topic] to [audience] for [duration] minutes.\n\nThe one thing I want them to remember: [key takeaway]\nThe action I want them to take after: [specific ask]\n\nBuild me a slide-by-slide outline with:\n1. A one-line title for each slide (max 10 slides)\n2. The single most important point per slide\n3. 60-90 seconds of speaker notes per slide\n4. One recommendation for a visual (chart type, image concept, or diagram)\n\nStructure the deck as a narrative arc:\n- Slide 1: A hook that earns attention\n- Slides 2-3: Context and stakes\n- Slides 4-6: The core insight or story\n- Slides 7-8: Recommendation and evidence\n- Slides 9-10: Next steps and a memorable close\n\nAvoid corporate jargon. Prefer specific examples over abstract claims.",
+      "tips": [
+        "One idea per slide. If a slide has two ideas, split it.",
+        "Speaker notes matter more than the slide. Nail the narration.",
+        "For technical audiences, add one chart with real numbers per section.",
+        "The last slide should be a CTA slide, not a 'Thank You' slide.",
+        "Present the deck out loud once before finalizing. You'll catch every awkward transition."
+      ],
+      "commonMistakes": [
+        { "title": "Writing paragraphs on slides", "detail": "If a slide has more than 30 words, cut half. Slides are visual cues, not reading material." },
+        { "title": "Skipping the hook", "detail": "The first 30 seconds decide whether the audience listens or scrolls. Never open with an agenda slide." },
+        { "title": "Using AI stock images that look AI", "detail": "Weird hands, warped text, unnatural lighting. Prefer real photos, real charts, or clean abstract shapes." }
+      ],
+      "related": {
+        "tutorial": { "title": "The 10-slide pitch deck that works every time", "placeholder": true },
+        "video": { "title": "Build a full deck with ChatGPT + Canva", "placeholder": true },
+        "workflow": null
+      }
+    },
+    {
+      "id": "study-faster",
+      "slug": "study-faster",
+      "title": "Study faster for an exam",
+      "shortDescription": "Turn textbooks and lecture notes into flashcards, quizzes, and podcast-style recaps.",
+      "keywords": ["study", "exam", "learn", "flashcards", "revision", "notes", "test", "school", "university", "college"],
+      "category": "Study & Research",
+      "bestTool": {
+        "name": "NotebookLM",
+        "vendor": "Google",
+        "url": "https://notebooklm.google.com",
+        "why": "NotebookLM is unbeatable for study material — it summarizes only from what you upload, generates a Study Guide with quiz questions, and can create a podcast-style audio overview for passive review.",
+        "difficulty": "Easy",
+        "pricing": "Free"
+      },
+      "workflow": [
+        { "title": "Gather all your materials", "detail": "Textbook chapters, lecture PDFs, your own notes. Consolidate them into one folder so nothing gets missed." },
+        { "title": "Create a NotebookLM notebook per subject", "detail": "One notebook per subject or exam. Don't mix — it dilutes the answers." },
+        { "title": "Upload all sources at once", "detail": "Wait for indexing. NotebookLM handles up to 50 sources per notebook on the free tier." },
+        { "title": "Generate a Study Guide", "detail": "In the Studio panel, click Study Guide. Review the key terms, questions, and short essays it produces." },
+        { "title": "Turn on the Audio Overview", "detail": "Two AI hosts recap your material in a 15-minute podcast-style episode. Listen during commutes or workouts." },
+        { "title": "Active recall with ChatGPT", "detail": "Paste your key terms into ChatGPT and ask: 'Quiz me with 20 exam-style questions. Show me each one, wait for my answer, then grade it.'" },
+        { "title": "Focus on weak spots", "detail": "After each quiz, tell ChatGPT which topics you missed. Ask for a focused mini-lesson and 5 more questions on just those." }
+      ],
+      "starterPrompt": "You are my exam tutor. My subject is [subject] and my exam is in [time until exam].\n\nI've uploaded my study material as sources.\n\nHelp me by:\n1. Extracting the 10 most testable concepts.\n2. For each concept, write a plain-English explanation and one worked example.\n3. Generate 20 exam-style questions: mix of multiple choice, short answer, and one longer essay-style question.\n4. Hide the answers by default. When I say 'reveal', show the answer with a brief explanation.\n5. Track which topics I get wrong. After the quiz, produce a 'weak spot' report and 5 targeted follow-up questions.\n\nDo not add information that isn't in my sources. If something isn't covered, tell me and suggest what to add.",
+      "tips": [
+        "Study guides beat re-reading. Always convert notes into questions.",
+        "Use the Audio Overview during passive time (walking, cooking).",
+        "Ask ChatGPT to roleplay as a strict examiner — it grades tougher.",
+        "Space your sessions: 30-min blocks are more effective than 3-hour crams.",
+        "Test yourself the day before the exam. Rest, don't cram."
+      ],
+      "commonMistakes": [
+        { "title": "Re-reading instead of self-testing", "detail": "Re-reading feels productive but is one of the least effective study methods. Active recall (quizzing yourself) is 2-3x more effective." },
+        { "title": "Studying too many subjects in one session", "detail": "Your brain confuses related material. Block one subject per study session." },
+        { "title": "Ignoring what you got wrong", "detail": "The gold in every quiz is the questions you missed. Spend 2x the time on your wrong answers vs your right ones." }
+      ],
+      "related": {
+        "tutorial": { "title": "The 30-minute study system", "placeholder": true },
+        "video": { "title": "How to actually use NotebookLM for exams", "placeholder": true },
+        "workflow": "study-for-an-exam"
+      }
+    },
+    {
+      "id": "research-topic",
+      "slug": "research-topic",
+      "title": "Research a topic",
+      "shortDescription": "Go from zero to expert on any subject with cited, structured research.",
+      "keywords": ["research", "topic", "learn about", "sources", "citations", "briefing", "explain"],
+      "category": "Study & Research",
+      "bestTool": {
+        "name": "Perplexity",
+        "vendor": "Perplexity AI",
+        "url": "https://perplexity.ai",
+        "why": "Perplexity answers with live citations from real sources — perfect for research where you need verifiable facts. Pair it with NotebookLM for deep dives and ChatGPT for synthesis, and you have a full research pipeline.",
+        "difficulty": "Easy",
+        "pricing": "Free"
+      },
+      "workflow": [
+        { "title": "Start broad in Perplexity", "detail": "Ask: 'Explain [topic] as of 2026 — the key ideas, main debates, and top 5 authoritative sources.' Save the citation URLs." },
+        { "title": "Load sources into NotebookLM", "detail": "Paste 3-5 of the best URLs and any PDFs into a new NotebookLM notebook. Wait for indexing." },
+        { "title": "Interrogate the material", "detail": "Ask NotebookLM: 'What contradicts the mainstream view?' and 'What's the strongest counter-argument?' Answers are grounded — no hallucinations." },
+        { "title": "Synthesize with ChatGPT", "detail": "Paste your notes into ChatGPT and ask: 'Rewrite this as a 400-word explainer for a smart beginner, with a clear takeaway at the end.'" },
+        { "title": "Fact-check surprising claims", "detail": "Re-run any counterintuitive claims through Perplexity to confirm the citations still stand." },
+        { "title": "Save your research", "detail": "Create a permanent notes doc with: your summary, the top 5 source URLs, and 3 open questions to revisit later." }
+      ],
+      "starterPrompt": "I'm researching [topic]. Assume I'm a smart beginner with 20 minutes to read.\n\nDeliver:\n\n1. Definition (2 sentences)\n2. Why it matters right now (1 paragraph, cite recency)\n3. The 3-5 main ideas, each with a plain-English explanation\n4. The main debate or open question\n5. The 5 most authoritative sources to read next, ranked by importance\n6. Three questions a critical reader should ask before accepting the mainstream view\n\nCite every non-obvious claim with a live source URL. If you cannot cite something, mark it as 'unverified'.",
+      "tips": [
+        "Always ask Perplexity for '5 authoritative sources' — it forces better retrieval.",
+        "Prefer primary sources (research papers, official reports) over blog aggregators.",
+        "Read one contrarian view for every mainstream source — balance beats consensus.",
+        "Never cite ChatGPT directly. Trace claims back to Perplexity's citations.",
+        "Save research in a folder per topic — future you will need it again."
+      ],
+      "commonMistakes": [
+        { "title": "Trusting ChatGPT citations", "detail": "ChatGPT hallucinates URLs. Only trust citations from Perplexity or grounded models like NotebookLM." },
+        { "title": "Reading only one side", "detail": "Any topic worth researching has a counter-view. Force yourself to read at least one." },
+        { "title": "Skipping the 'why now' question", "detail": "Understanding why a topic matters right now — versus 5 years ago — is what separates real knowledge from trivia." }
+      ],
+      "related": {
+        "tutorial": { "title": "The 30-minute research method", "placeholder": true },
+        "video": { "title": "Research any topic in 30 min with AI", "placeholder": true },
+        "workflow": "research-a-topic"
+      }
+    },
+    {
+      "id": "create-youtube-videos",
+      "slug": "create-youtube-videos",
+      "title": "Create YouTube content",
+      "shortDescription": "From topic idea to full script, hook variations, and thumbnail concepts.",
+      "keywords": ["youtube", "video", "content", "script", "thumbnail", "vlog", "shorts", "channel", "creator"],
+      "category": "Content Creation",
+      "bestTool": {
+        "name": "ChatGPT + Canva",
+        "vendor": "OpenAI + Canva",
+        "url": "https://chatgpt.com",
+        "why": "ChatGPT nails scripts, hooks, and SEO-friendly titles. Canva handles thumbnails, end screens, and channel art. Together they cover 80% of what a solo creator needs.",
+        "difficulty": "Medium",
+        "pricing": "Free + Paid"
+      },
+      "workflow": [
+        { "title": "Validate the topic", "detail": "Ask ChatGPT: 'Give me 5 angles on [topic] that would work as a 6-8 min YouTube video for [audience]. Rank by curiosity gap.'" },
+        { "title": "Write the hook first", "detail": "Ask for 10 hook variations, each under 15 seconds of spoken time. Pick 2 and refine manually. The hook makes or breaks retention." },
+        { "title": "Script the video", "detail": "Ask for a full script with cue markers ([B-roll], [zoom in], [pause]). Specify tone: 'conversational, punchy, no filler'." },
+        { "title": "Thumbnail concept", "detail": "In Canva, use YouTube thumbnail templates. Ask ChatGPT for 3 thumbnail concepts with big-text ideas and translate them in Canva." },
+        { "title": "Title + description + chapters", "detail": "Ask ChatGPT: 'Give me 5 title options optimized for click-through but honest. Then a description with chapters and 8 SEO tags.'" },
+        { "title": "Rewrite the first 30 seconds by hand", "detail": "This is your retention cliff. Never publish AI-written opening lines without a human rewrite." }
+      ],
+      "starterPrompt": "I'm creating a YouTube video about [topic] for [audience].\n\nDeliver:\n\n1. HOOK — 10 variations, each under 15 seconds of spoken time. Rank by curiosity gap.\n2. SCRIPT — 6-8 minutes of speaking time, in this structure:\n   - Hook (0:00-0:15)\n   - Payoff promise (0:15-0:30)\n   - Main content in 3 acts with clear transitions\n   - Callback to the hook in the close (last 30s)\n   - Include cue markers like [B-roll: X], [zoom in], [pause] where relevant\n3. THUMBNAIL — 3 concepts. Each with: big text idea (max 4 words), image concept, and emotion it triggers.\n4. TITLE — 5 options, ranked. Optimize for CTR but stay honest — no clickbait.\n5. DESCRIPTION — with chapter timestamps and 8 SEO tags.\n\nTone: conversational, punchy, zero filler. Prefer specific stories over abstract claims.",
+      "tips": [
+        "Never publish AI title #1 — always A/B test with your gut pick.",
+        "Rewrite the first 30 seconds of any AI script by hand — that's the retention cliff.",
+        "Use Canva's Magic Grab to isolate subjects for high-contrast thumbnails.",
+        "Watch your last 3 videos before scripting a new one — you'll spot your own patterns.",
+        "For Shorts: hook must land in 2 seconds. Test 3 openings, keep the strongest."
+      ],
+      "commonMistakes": [
+        { "title": "Skipping the hook rewrite", "detail": "AI-written hooks are always generic. The hook is 80% of retention. Rewrite it in your voice, always." },
+        { "title": "Copying AI thumbnail text verbatim", "detail": "AI-generated thumbnail copy is safe and boring. Add specificity, tension, or a number." },
+        { "title": "Publishing without a title A/B test", "detail": "YouTube Studio lets you test titles. Never assume your favorite is the best-performing one." }
+      ],
+      "related": {
+        "tutorial": { "title": "The YouTube script template that works", "placeholder": true },
+        "video": { "title": "How I write scripts in 30 minutes", "placeholder": true },
+        "workflow": "create-youtube-content"
+      }
+    }
+  ]
+}
