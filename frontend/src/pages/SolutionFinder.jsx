@@ -50,15 +50,23 @@ export default function SolutionFinder() {
   }, [query]);
 
   const pickExample = (text) => {
-    // Direct navigation on chip click — the chip IS the task
-    const match = allTasks().find(
-      (t) => t.title.toLowerCase() === text.toLowerCase()
+    // Try exact title/slug match first
+    const norm = text.toLowerCase().trim();
+    const exact = allTasks().find(
+      (t) => t.title.toLowerCase() === norm || t.slug === norm
     );
-    if (match) {
-      navigate(`/solution-finder/${match.slug}`);
+    if (exact) {
+      navigate(`/solution-finder/${exact.slug}`);
       return;
     }
-    // Fallback: fill input and let matcher find it
+    // Fall back to the keyword matcher — it handles rewordings like
+    // "Analyze Excel" -> "Analyze Excel data".
+    const best = findTasks(text).top;
+    if (best) {
+      navigate(`/solution-finder/${best.slug}`);
+      return;
+    }
+    // Nothing matched: populate the input for the user to refine.
     setQuery(text);
     inputRef.current?.focus();
   };
