@@ -1,0 +1,29 @@
+{
+  "summary": "Frontend-only testing of Solution Finder per-task routes + SEO. Verified 15 acceptance items. Direct URL rendering for all 8 task slugs works. useSeo hook correctly sets title, description, canonical, OG, Twitter Card, and injects HowTo/FAQPage/BreadcrumbList/Organization JSON-LD (>=4 scripts). Search page has WebSite+Organization JSON-LD and correct canonical. Breadcrumbs, related tasks (same-category share verified on study-faster), URL sync (?q=excel debounced), form submit (Enter -> top match), 404 route with suggestions and correct doc title, starter-prompt Copy & Refine in Lab link all work. Only 1 real issue found: example chips whose text does not exactly equal a task title fall back to filling the input instead of navigating.",
+  "backend_issues": {"critical": [], "minor": []},
+  "frontend_issues": {
+    "ui_bugs": [
+      {"component": "SolutionFinder.pickExample", "issue": "Clicking example chip 'Analyze Excel' (data-testid=solution-example-analyze-excel) does NOT navigate to /solution-finder/analyze-excel — it silently falls back to populating the search input. Root cause: pickExample() compares example text to task.title with strict equality, but example 'Analyze Excel' vs task title 'Analyze Excel data' don't match. Same mismatch affects 'Study for an exam' (task title is 'Study faster for an exam'). Both the example chip AND the Browse-all card share the same handler, so browse cards for these two tasks are also broken.", "selector": "[data-testid=solution-example-analyze-excel], [data-testid=solution-example-study-for-an-exam], [data-testid=solution-browse-analyze-excel], [data-testid=solution-browse-study-for-an-exam]", "priority": "HIGH"}
+    ],
+    "integration_issues": [],
+    "design_issues": []
+  },
+  "test_report_links": [],
+  "action_items": [
+    "Fix SolutionFinder.pickExample() so example-to-task lookup is not strict-equality title match. Recommended: extend tasks.json examples list to be {label, slug} pairs (or add an 'examples' array on each task), then look up by slug. Alternatively make the matcher substring-based (e.g., check task.title.toLowerCase().startsWith(text.toLowerCase()) OR fall back to findTasks(text).top and navigate to it if score>0).",
+    "Also consider: examples list in tasks.json has 7 entries while there are 8 tasks — 'Research a topic' is missing from the example/browse chips."
+  ],
+  "critical_code_review_comments": [
+    "SolutionFinder.pickExample uses strict title equality — brittle. Any minor wording drift between examples[] and tasks[].title silently degrades to a fallback populate. Should be data-driven by slug, not by title text.",
+    "tasks.json has 8 tasks but examples[] lists only 7, so 'Research a topic' is not surfaced on the search page browse grid.",
+    "useSeo useEffect dep uses JSON.stringify(jsonLd || null) — works but risks unnecessary re-renders when object identity changes; acceptable for now.",
+    "WebSocket 503 console error observed (unrelated to feature under test — dev HMR socket)."
+  ],
+  "updated_files": [],
+  "success_rate": {"backend": "N/A", "frontend": "93% (14/15 acceptance items pass; 1 UI navigation bug on 2 chip labels)"},
+  "seed_data_creation": "None",
+  "retest_needed": true,
+  "should_main_agent_self_test": true,
+  "context_for_next_testing_agent": "All SEO/JSON-LD/canonical/OG/Twitter/breadcrumbs/404/URL-sync/form-submit/starter-prompt flows validated end-to-end on https://prompt-lab-studio-1.preview.emergentagent.com. The only remaining bug is in /app/frontend/src/pages/SolutionFinder.jsx pickExample() — see action_items. After fix, retest solution-example-analyze-excel and solution-example-study-for-an-exam chip navigation.",
+  "rca of the issue": "SolutionFinder.jsx:52-64 pickExample() finds task via `allTasks().find(t => t.title.toLowerCase() === text.toLowerCase())`. Examples 'Analyze Excel' and 'Study for an exam' from tasks.json examples[] do not exactly match their task titles ('Analyze Excel data', 'Study faster for an exam'), so navigate() is never called and the code falls back to setQuery(text). This makes the chip look non-functional (it just fills the input). Reproduction: open /solution-finder, click chip 'Analyze Excel' -> URL becomes /solution-finder?q=Analyze+Excel (fallback path) instead of /solution-finder/analyze-excel. Mitigation: switch lookup to slug-based (change examples[] to objects with slug) or use fuzzy match / findTasks() top result."
+}
