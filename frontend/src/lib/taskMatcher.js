@@ -42,10 +42,20 @@ export function findTasks(query, limit = 6) {
   scored.sort((a, b) => b.score - a.score);
   const positive = scored.filter((s) => s.score > 0);
   if (positive.length === 0) return { top: null, others: [] };
-  return {
-    top: positive[0].task,
-    others: positive.slice(1, limit).map((s) => s.task),
-  };
+  const top = positive[0].task;
+  let others = positive.slice(1, limit).map((s) => s.task);
+  // If we only matched one task, seed 'Others' with sibling tasks (same category first, then popular)
+  if (others.length === 0) {
+    others = tasks.tasks
+      .filter((t) => t.slug !== top.slug)
+      .sort((a, b) => {
+        const aSame = a.category === top.category ? 0 : 1;
+        const bSame = b.category === top.category ? 0 : 1;
+        return aSame - bSame;
+      })
+      .slice(0, limit - 1);
+  }
+  return { top, others };
 }
 
 export function getTaskBySlug(slug) {
